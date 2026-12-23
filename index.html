@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Προσωπικό σημειωματάριο σχεδίων και λέξεων.">
+  <title>Σημειώσεις</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="notesHome" class="screen home-screen">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="topbar-actions">
+          <button id="settingsBtn" class="round-btn" aria-label="Λέξεις και σχέδια" title="Λέξεις και σχέδια">⚙</button>
+        </div>
+      </header>
+      <div class="home-heading">
+        <p class="section-kicker">Ο ΧΩΡΟΣ ΜΟΥ</p>
+        <h1>Σημειώσεις</h1>
+        <p class="subheading">Οι ιδέες σου, όλα σε ένα μέρος.</p>
+      </div>
+      <label class="search-box" for="searchNotes"><span aria-hidden="true">⌕</span><input id="searchNotes" type="search" placeholder="Αναζήτηση στις σημειώσεις"></label>
+      <button id="openNoteBtn" class="note-card featured-note">
+        <div class="note-card-top"><span class="note-icon">✎</span><span class="note-date">Προσωπικό σημειωματάριο</span></div>
+        <strong>Σχέδιο</strong>
+        <span class="note-preview">Άνοιξε τη σελίδα σχεδίασης</span>
+        <span class="note-card-arrow">›</span>
+      </button>
+      <div class="home-footer"><span id="savedCount">Τα σχέδια και οι λέξεις σου αποθηκεύονται σε αυτή τη συσκευή.</span></div>
+      <button id="newNoteBtn" class="fab" aria-label="Νέα σημείωση">＋</button>
+    </section>
+
+    <section id="editorScreen" class="screen editor-screen hidden">
+      <header class="editor-topbar">
+        <button id="homeBtn" class="round-btn back-btn" aria-label="Πίσω στις σημειώσεις">‹</button>
+        <div class="editor-title-wrap"><span class="editor-kicker">ΣΗΜΕΙΩΣΗ</span><h1>Σχέδιο</h1></div>
+        <button id="editorSettingsBtn" class="round-btn" aria-label="Λέξεις και σχέδια">⚙</button>
+      </header>
+      <div class="paper-meta"><span>Χωρίς τίτλο</span><span id="dateLabel"></span></div>
+      <div class="paper" id="paper">
+        <canvas id="canvas" width="900" height="650" aria-label="Περιοχή σχεδίασης"></canvas>
+      </div>
+      <div class="editor-tools">
+        <button id="clearBtn" class="tool-button"><span>⌫</span><small>Καθαρισμός</small></button>
+        <button id="saveDrawingBtn" class="tool-button"><span>↓</span><small>Εξαγωγή</small></button>
+        <button id="micInfoBtn" class="tool-button mic-info" aria-label="Κατάσταση ακρόασης"><span id="micDot" class="mic-dot"></span><small id="micStatus">Ακρόαση ανενεργή</small></button>
+      </div>
+      <div id="result" class="result-line" aria-live="polite">Έτοιμο για σχεδίαση.</div>
+      <div class="gesture-zone" id="gestureZone" role="button" tabindex="0" aria-label="Παρατεταμένο πάτημα για έναρξη ή διακοπή ακρόασης">
+        <span class="gesture-dot"></span><span>Παρατεταμένο πάτημα για ακρόαση</span>
+      </div>
+      <p class="privacy-note">Η ακρόαση ξεκινά μόνο με δική σου ενέργεια και σταματά με νέο παρατεταμένο πάτημα. Η ένδειξη εμφανίζεται όσο το μικρόφωνο είναι ενεργό.</p>
+    </section>
+
+    <section id="settingsScreen" class="screen settings-screen hidden">
+      <header class="settings-topbar">
+        <button id="settingsBackBtn" class="round-btn back-btn" aria-label="Πίσω">‹</button>
+        <div><span class="editor-kicker">ΠΡΟΣΩΠΙΚΗ ΣΥΛΛΟΓΗ</span><h1>Λέξεις και σχέδια</h1></div>
+      </header>
+      <p class="settings-intro">Σύνδεσε πολλές λέξεις με το ίδιο σχέδιο. Όποια από αυτές πεις, θα εμφανιστεί η αντίστοιχη εικόνα.</p>
+      <div class="form-card">
+        <div class="form-heading"><span class="form-icon">✎</span><div><strong id="formTitle">Νέα αντιστοίχιση</strong><small>Ένα σχέδιο · πολλές λέξεις</small></div></div>
+        <label for="keywords">Λέξεις-κλειδιά</label>
+        <textarea id="keywords" rows="3" placeholder="π.χ. αμάξι, μηχανάκι, αυτοκίνητο"></textarea>
+        <p class="field-help">Χώρισε τις λέξεις με κόμμα ή γράψε κάθε λέξη σε νέα γραμμή.</p>
+        <label>Σχέδιο που θα εμφανίζεται</label>
+        <div class="reveal-paper"><canvas id="revealCanvas" width="900" height="650" aria-label="Σχεδίασε την εικόνα αποκάλυψης"></canvas></div>
+        <div class="form-actions">
+          <button id="clearRevealBtn" class="soft-button">Καθαρισμός</button>
+          <label class="upload-button">Επιλογή εικόνας<input id="imageUpload" type="file" accept="image/*"></label>
+        </div>
+        <div class="save-actions">
+          <button id="addMappingBtn" class="save-button">Αποθήκευση</button>
+          <button id="cancelEditBtn" class="cancel-button hidden">Ακύρωση</button>
+        </div>
+      </div>
+      <div class="saved-heading"><div><span class="editor-kicker">Η ΒΙΒΛΙΟΘΗΚΗ ΜΟΥ</span><h2>Αποθηκευμένα σχέδια</h2></div><span id="mappingCount" class="count-pill">0</span></div>
+      <div id="mappingList" class="mapping-list"></div>
+      <p class="storage-note">Οι αντιστοιχίσεις αποθηκεύονται τοπικά σε αυτή τη συσκευή.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

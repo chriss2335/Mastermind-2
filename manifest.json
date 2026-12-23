@@ -1,0 +1,11 @@
+{
+  "name": "Σημειώσεις",
+  "short_name": "Σημειώσεις",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#f6f5f2",
+  "description": "Προσωπικό σημειωματάριο σχεδίων και λέξεων-κλειδιών.",
+  "lang": "el"
+}
