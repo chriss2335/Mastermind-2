@@ -1,0 +1,17 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#2b3854;--text:#f4f6fb;--muted:#aab5ca;--accent:#8b7cff}
+body{margin:0;background:radial-gradient(circle at top,#1b2540,var(--bg) 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{width:min(760px,100%);margin:auto;padding:20px 16px 36px}
+header,.panel-head,.toolbar,.mic-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:6px 0 20px}h1{font-size:26px;letter-spacing:3px;margin:2px 0}h2{font-size:21px;margin:3px 0 0}h3{margin:24px 0 10px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a8a2ff;font-weight:800}
+.panel{background:rgba(21,29,49,.96);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 16px 40px #0004}
+.pill{font-size:11px;color:#b9b1ff;border:1px solid #6659c9;border-radius:20px;padding:5px 9px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/650;background:#fff;border-radius:13px;margin:15px 0;touch-action:none;cursor:crosshair}
+button,.upload{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--accent);color:white}.secondary,.icon-btn,.upload{background:#26324c;color:#e8ecf7}.icon-btn{font-size:20px;padding:9px 13px}
+.toolbar{justify-content:flex-start;flex-wrap:wrap;margin:8px 0}
+.mic-row{background:#202b43;border-radius:14px;padding:13px;margin-top:18px}.mic-row small{display:block;color:var(--muted);margin-top:3px}
+.hint{font-size:12px;line-height:1.5;color:var(--muted)}.result{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:45px;color:#ddd9ff}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}input:not([type=file]){width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0d1425;color:white;font:inherit}
+.upload{display:inline-flex;align-items:center}.upload input{display:none}.mapping-list{display:grid;gap:9px}.mapping{display:flex;align-items:center;gap:10px;padding:10px;background:#202b43;border-radius:12px}.mapping img{width:58px;height:42px;object-fit:contain;background:white;border-radius:6px}.mapping .word{flex:1;overflow-wrap:anywhere}.mapping button{padding:8px 10px;background:#543344;color:#fff}
+.hidden{display:none}footer{text-align:center;color:#71809e;font-size:11px;padding:16px}
+@media(max-width:430px){.mic-row{align-items:flex-start;flex-direction:column}.mic-row button{width:100%}.toolbar button,.upload{flex:1;text-align:center;justify-content:center}}
